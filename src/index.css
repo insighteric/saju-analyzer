@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Gowun Batang", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-gold-50: #fdfbf7;
+  --color-gold-100: #f5f0df;
+  --color-gold-200: #ebdcb3;
+  --color-gold-300: #dec183;
+  --color-gold-400: #cc9f4d;
+  --color-gold-500: #b5812e;
+  --color-gold-600: #946420;
+  --color-gold-700: #734a17;
+  --color-gold-800: #543410;
+  --color-gold-900: #3b210a;
+}
+
+/* Custom scrollbar and subtle theme adjustments */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-gold-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-500);
+}
+
+.traditional-border {
+  border: 1px solid var(--color-gold-200);
+  background: var(--color-gold-50);
+}
+
+.traditional-accent-border {
+  border: 4px double var(--color-gold-300);
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fade-in 0.3s ease-out; }
