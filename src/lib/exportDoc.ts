@@ -23,7 +23,7 @@ th{background:#f3eee2}
 .big{font-size:18pt;font-weight:bold}
 .left{text-align:left}
 </style></head><body>
-<h1>「${esc(i.name)}」 통합 명리 운세 감정서</h1>
+<h1>「${esc(i.name)}」 AI 명리사 종합 감정서</h1>
 <p class="sub">${esc(i.nameHanja || "")} · ${i.year}.${i.month}.${i.day} (${i.calendarType === "lunar" ? "음력" : "양력"}) · ${i.hour === null ? "시각 모름" : `${i.hour}시 ${i.minute}분`} · ${i.gender === "male" ? "건명" : "곤명"} · MBTI ${esc(i.mbti)}</p>
 
 ${h(1, "사주 원국")}
@@ -80,7 +80,7 @@ ${p(`가까운 미래 (${m.seun.map((s) => `${s.year} ${s.ganZhi}`).join(", ")})
 <p><b>개운 실천 목록</b></p><ul>${r.futurePredictions.remedies.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 ${p("액막이 개운법", r.futurePredictions.preventionTip)}
 
-<p style="color:#999;font-size:8.5pt;margin-top:24pt">${esc(r.model)} · ${new Date(r.createdAt).toLocaleString("ko-KR")} · 본 감정서는 오락과 자기성찰을 위한 참고 자료입니다.</p>
+<p style="color:#999;font-size:8.5pt;margin-top:24pt">AI 명리사 · ${esc(r.model)} · ${new Date(r.createdAt).toLocaleString("ko-KR")} · 본 감정서는 오락과 자기성찰을 위한 참고 자료입니다.</p>
 </body></html>`;
 
   const blob = new Blob(["﻿", html], { type: "application/msword" });

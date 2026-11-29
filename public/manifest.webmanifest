@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "사주대백과 - 통합 명리 운세 분석기",
-  "short_name": "사주대백과",
+  "name": "AI 명리사 - 사주·관상·손금·MBTI 종합 감정",
+  "short_name": "AI 명리사",
   "description": "사주명리·수리성명학·손금·관상·MBTI를 엮은 AI 종합 운세 감정서",
   "lang": "ko",
   "dir": "ltr",

@@ -17,7 +17,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 app.listen(PORT, () => {
-  console.log(`통합 명리 운세 분석기: http://localhost:${PORT}`);
+  console.log(`AI 명리사: http://localhost:${PORT}`);
   if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
     console.warn("경고: ANTHROPIC_API_KEY가 없습니다. .env 파일에 넣어야 AI 분석이 동작합니다.");
   }

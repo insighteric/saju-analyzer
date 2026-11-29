@@ -150,11 +150,11 @@ export default function App() {
       <header className="max-w-6xl mx-auto px-4 pt-10 pb-6 border-b-2 border-black/80 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-xs bg-[#B22222] text-white px-2 py-0.5 font-bold tracking-widest rounded-sm">UNIFIED DESTINY LAB v3</span>
+            <span className="text-xs bg-[#B22222] text-white px-2 py-0.5 font-bold tracking-widest rounded-sm">AI 命理士</span>
             <span className="text-[10px] text-stone-500 tracking-wider">정통 오행학 & 상학 융합 · Claude</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-serif text-stone-900">
-            사주대백과 <span className="font-light text-xl md:text-2xl text-stone-500 ml-2">五行 & 融合 命理學</span>
+            AI 명리사 <span className="font-light text-xl md:text-2xl text-stone-500 ml-2">사주·관상·손금·MBTI 종합 감정</span>
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -274,7 +274,7 @@ export default function App() {
       </main>
 
       <footer className="max-w-6xl mx-auto px-4 pb-10 text-center text-[11px] text-stone-400">
-        통합 명리 운세 분석기 · 오락과 자기성찰을 위한 참고 자료이며 의료·법률·투자 판단의 근거가 아닙니다.
+        AI 명리사 · 오락과 자기성찰을 위한 참고 자료이며 의료·법률·투자 판단의 근거가 아닙니다.
         <br />
         <a href="/privacy.html" className="underline">개인정보처리방침</a>
       </footer>

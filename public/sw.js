@@ -1,6 +1,6 @@
 // 서비스 워커: 화면 파일만 캐시하고, 오프라인일 때 안내 페이지를 보여 준다.
 // /api 요청(분석·공유·신고)은 절대 캐시하지 않는다.
-const CACHE = "saju-v1";
+const CACHE = "saju-v2";
 const SHELL = ["/", "/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/favicon.png"];
 
 self.addEventListener("install", (event) => {
