@@ -1,5 +1,5 @@
 // AI가 만든 결과를 앱 안에서 운영자에게 신고하는 창 (Google Play AI 생성 콘텐츠 정책)
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Flag, X } from "lucide-react";
 import type { DestinyReport } from "../types";
 
@@ -16,6 +16,12 @@ export default function ReportIssueDialog({ report, section, onClose }: { report
   const [detail, setDetail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const submit = async () => {
     setState("sending");
