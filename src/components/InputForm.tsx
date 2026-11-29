@@ -15,6 +15,8 @@ interface Props {
   progress: string | null;
   error: string | null;
   onSubmit: () => void;
+  accessCode: string | null; // null이면 접근 코드가 필요 없는 서버
+  onAccessCode: (v: string) => void;
 }
 
 function Toggle<T extends string>({ value, options, onChange }: { value: T; options: [T, string, string][]; onChange: (v: T) => void }) {
@@ -34,7 +36,7 @@ function Toggle<T extends string>({ value, options, onChange }: { value: T; opti
   );
 }
 
-export default function InputForm({ form, set, loading, progress, error, onSubmit }: Props) {
+export default function InputForm({ form, set, loading, progress, error, onSubmit, accessCode, onAccessCode }: Props) {
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); onSubmit(); }}
@@ -186,6 +188,20 @@ export default function InputForm({ form, set, loading, progress, error, onSubmi
           notePlaceholder="예: 이마가 넓고 높음, 코가 곧고 콧방울이 두툼함, 턱이 둥글고 살집이 있음"
         />
       </div>
+
+      {accessCode !== null && (
+        <div>
+          <label className={label}>🔑 접근 코드</label>
+          <input
+            type="password"
+            required
+            value={accessCode}
+            onChange={(e) => onAccessCode(e.target.value)}
+            placeholder="운영자에게 받은 접근 코드"
+            className="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-[#B22222] outline-none"
+          />
+        </div>
+      )}
 
       <button
         type="submit"

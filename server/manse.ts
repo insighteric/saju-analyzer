@@ -1,11 +1,9 @@
 // 만세력 계산: 사주 네 기둥·오행·십성·12운성·대운을 코드로 정확히 계산한다.
 // (원본 AI Studio 앱은 AI가 간지를 "추론"하게 해서 틀릴 수 있었다.)
-import { createRequire } from "module";
+import lunar from "lunar-javascript";
 import type { BirthInput, ManseResult, PillarInfo, ElementKey } from "../src/types";
 
-const require = createRequire(import.meta.url);
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const { Solar, Lunar } = require("lunar-javascript");
+const { Solar, Lunar } = lunar;
 
 const STEM_KO: Record<string, string> = { 甲: "갑", 乙: "을", 丙: "병", 丁: "정", 戊: "무", 己: "기", 庚: "경", 辛: "신", 壬: "임", 癸: "계" };
 const BRANCH_KO: Record<string, string> = { 子: "자", 丑: "축", 寅: "인", 卯: "묘", 辰: "진", 巳: "사", 午: "오", 未: "미", 申: "신", 酉: "유", 戌: "술", 亥: "해" };

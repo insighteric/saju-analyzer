@@ -44,12 +44,15 @@ export default function App() {
   const [shared, setShared] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [codeRequired, setCodeRequired] = useState(false);
+  const [accessCode, setAccessCode] = useState(() => localStorage.getItem("access_code") || "");
 
   const set = <K extends keyof DestinyFormInputs>(k: K, v: DestinyFormInputs[K]) => setForm((f) => ({ ...f, [k]: v }));
   const scrollToReport = () => setTimeout(() => document.getElementById("report-view")?.scrollIntoView({ behavior: "smooth" }), 150);
 
   useEffect(() => {
     setHistory(loadHistory());
+    fetch("/api/health").then((r) => r.json()).then((h) => setCodeRequired(Boolean(h.accessCodeRequired))).catch(() => {});
     const id = new URLSearchParams(location.search).get("share");
     if (!id) return;
     setLoading(true);
@@ -69,7 +72,12 @@ export default function App() {
     setProgress(null);
     setPendingManse(null);
     try {
-      const res = await fetch("/api/destiny/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+      localStorage.setItem("access_code", accessCode);
+      const res = await fetch("/api/destiny/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-access-code": accessCode },
+        body: JSON.stringify(form),
+      });
       if (!res.body) throw new Error("서버 응답이 없습니다.");
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -190,7 +198,16 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <InputForm form={form} set={set} loading={loading} progress={progress} error={error} onSubmit={analyze} />
+            <InputForm
+              form={form}
+              set={set}
+              loading={loading}
+              progress={progress}
+              error={error}
+              onSubmit={analyze}
+              accessCode={codeRequired ? accessCode : null}
+              onAccessCode={setAccessCode}
+            />
           )}
 
           {history.length > 0 && (
