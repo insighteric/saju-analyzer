@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { Briefcase, DollarSign, ExternalLink, FileText, GraduationCap, Heart, RefreshCw, Scale, ShieldAlert, Smile, Sparkles, TrendingUp } from "lucide-react";
+import { Briefcase, DollarSign, ExternalLink, FileText, Flag, GraduationCap, Heart, RefreshCw, Scale, ShieldAlert, Smile, Sparkles, TrendingUp } from "lucide-react";
 import type { DestinyReport, PillarInfo } from "../types";
 import { CHAR_ELEMENT_CLIENT, ELEMENT_KEYS, ELEMENT_META, elementRating } from "../lib/elements";
+import ReportIssueDialog from "./ReportIssueDialog";
 
 type Tab = "analysis" | "saju" | "elements" | "family" | "detailed" | "future";
 const TABS: [Tab, string][] = [
@@ -98,6 +99,7 @@ interface Props {
 
 export default function ReportView({ report, onDownload, onShare, sharing, copied }: Props) {
   const [tab, setTab] = useState<Tab>("analysis");
+  const [reporting, setReporting] = useState(false);
   const { inputs: i, manse: m } = report;
   const birth = `${i.year}년 ${i.month}월 ${i.day}일 (${i.calendarType === "lunar" ? `음력${i.isLeapMonth ? "·윤달" : ""}` : "양력"})`;
   const time = i.hour === null ? "시각 모름" : `${i.hour}시 ${i.minute}분`;
@@ -143,6 +145,14 @@ export default function ReportView({ report, onDownload, onShare, sharing, copie
             >
               {sharing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ExternalLink className="w-3.5 h-3.5 text-amber-400" />}
               <span>{sharing ? "링크 만드는 중..." : copied ? "링크 복사 완료!" : "공유 링크 복사"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setReporting(true)}
+              className="flex items-center justify-center gap-1.5 bg-white hover:bg-rose-50 border border-rose-200 text-rose-800 font-serif font-bold text-xs py-2 px-3.5 rounded-xl shadow-sm"
+            >
+              <Flag className="w-3.5 h-3.5" />
+              <span>이 결과 신고하기</span>
             </button>
           </div>
         </div>
@@ -423,11 +433,15 @@ export default function ReportView({ report, onDownload, onShare, sharing, copie
             </>
           )}
 
+          <button type="button" onClick={() => setReporting(true)} className="self-center text-[11px] text-rose-700 underline underline-offset-2 flex items-center gap-1">
+            <Flag className="w-3 h-3" /> 문제가 있는 내용인가요? 이 결과 신고하기
+          </button>
           <p className="text-[10px] text-stone-400 text-center border-t border-stone-100 pt-4">
             {report.model} · {new Date(report.createdAt).toLocaleString("ko-KR")} · 본 감정서는 오락과 자기성찰을 위한 참고 자료입니다.
           </p>
         </div>
       </div>
+      {reporting && <ReportIssueDialog report={report} section={TABS.find(([k]) => k === tab)?.[1] ?? tab} onClose={() => setReporting(false)} />}
     </div>
   );
 }

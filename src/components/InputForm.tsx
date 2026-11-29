@@ -220,6 +220,12 @@ export default function InputForm({ form, set, loading, progress, error, onSubmi
           </>
         )}
       </button>
+      {!loading && (
+        <p className="text-[11px] text-stone-500 text-center -mt-3 leading-relaxed">
+          분석을 시작하면 입력한 정보와 사진이 AI 해석을 위해 Anthropic(미국)으로 전송됩니다.{" "}
+          <a href="/privacy.html" target="_blank" rel="noopener" className="underline text-stone-700">개인정보처리방침</a>
+        </p>
+      )}
       {loading && (
         <p className="text-[11px] text-stone-500 text-center -mt-3">
           Claude가 긴 통변서를 쓰는 중입니다. 보통 2~5분 걸립니다. 창을 닫지 마세요.

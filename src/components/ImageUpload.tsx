@@ -61,7 +61,7 @@ export default function ImageUpload({ title, hint, accent, image, onImage, note,
           <div className="text-center flex flex-col items-center py-1">
             <Upload className="w-6 h-6 text-stone-500 mb-2" />
             <p className="text-xs font-semibold text-stone-300">{hint}</p>
-            <p className="text-[10px] text-stone-500 mt-1">선택 사항 · 사진은 분석에만 쓰이고 공유 링크에 함께 저장됩니다</p>
+            <p className="text-[10px] text-stone-500 mt-1">선택 사항 · 사진은 분석에만 쓰이며 서버에 저장하거나 공유 링크에 넣지 않습니다</p>
           </div>
         )}
       </div>

@@ -4,7 +4,7 @@ import crypto from "crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { computeManse } from "./manse.js";
 import { interpret, MODEL } from "./claude.js";
-import { loadShare, saveShare } from "./shares.js";
+import { deleteOlderThan, loadShare, saveReport, saveShare } from "./shares.js";
 import type { AnalyzeEvent, DestinyFormInputs, DestinyReport } from "../src/types";
 
 const app = express();
@@ -57,8 +57,8 @@ app.post("/api/destiny/analyze", async (req, res) => {
     const manse = computeManse(form);
     send({ type: "manse", manse });
 
-    const result = await interpret(form, manse, (chars) => send({ type: "progress", chars }));
-    send({ type: "done", result, model: MODEL });
+    const { result, usage } = await interpret(form, manse, (chars) => send({ type: "progress", chars }));
+    send({ type: "done", result, model: usage.model || MODEL, usage });
   } catch (e: any) {
     console.error("analyze error:", e);
     let msg = e?.message || "분석 중 오류가 발생했습니다.";
@@ -79,7 +79,9 @@ app.post("/api/destiny/share", async (req, res) => {
     const report = req.body as DestinyReport;
     if (!report?.manse || !report?.saju) return res.status(400).json({ error: "유효하지 않은 분석 데이터입니다." });
     const shareId = crypto.randomBytes(8).toString("hex");
-    await saveShare(shareId, JSON.stringify(report));
+    // 공유본에는 손금·얼굴 사진을 넣지 않는다 (개인정보 최소화)
+    const safe = { ...report, inputs: { ...report.inputs, palmistryImage: undefined, physiognomyImage: undefined } };
+    await saveShare(shareId, JSON.stringify(safe));
     res.json({ shareId });
   } catch (e: any) {
     console.error("share save error:", e);
@@ -96,6 +98,55 @@ app.get("/api/destiny/share/:id", async (req, res) => {
   } catch (e: any) {
     console.error("share load error:", e);
     res.status(500).json({ error: "공유 감정서를 불러오지 못했습니다." });
+  }
+});
+
+// ── 보관 기간(1년) 지난 데이터 자동 삭제: Vercel Cron이 매일 호출 ───────
+export const RETENTION_DAYS = 365;
+
+app.get("/api/cron/cleanup", async (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (secret && req.get("authorization") !== `Bearer ${secret}`) return res.status(401).json({ error: "unauthorized" });
+  try {
+    const removed = await deleteOlderThan(RETENTION_DAYS);
+    console.log("cleanup removed", removed);
+    res.json({ removed });
+  } catch (e: any) {
+    console.error("cleanup error:", e);
+    res.status(500).json({ error: "cleanup failed" });
+  }
+});
+
+// ── 결과 신고 (Google Play AI 생성 콘텐츠 정책) ─────────────
+const REPORT_REASONS = ["offensive", "harmful", "inaccurate", "privacy", "other"] as const;
+
+app.post("/api/report", async (req, res) => {
+  try {
+    const { reason, detail, section, report } = req.body ?? {};
+    if (!REPORT_REASONS.includes(reason)) return res.status(400).json({ error: "신고 사유를 골라 주세요." });
+    const id = `${new Date().toISOString().replace(/[:.]/g, "-")}_${crypto.randomBytes(4).toString("hex")}`;
+    const record = {
+      id,
+      receivedAt: new Date().toISOString(),
+      reason,
+      detail: String(detail ?? "").slice(0, 2000),
+      section: String(section ?? "").slice(0, 100),
+      // 검토에 필요한 AI 결과만 남기고, 이름·생년월일·사진 등 입력값은 저장하지 않는다
+      model: report?.model ?? null,
+      reportCreatedAt: report?.createdAt ?? null,
+      result: report
+        ? {
+            saju: report.saju, nameAnalysis: report.nameAnalysis, palmAndFace: report.palmAndFace, mbtiFusion: report.mbtiFusion,
+            detailedFortunes: report.detailedFortunes, futurePredictions: report.futurePredictions, theorySystems: report.theorySystems,
+          }
+        : null,
+    };
+    await saveReport(id, JSON.stringify(record));
+    console.log("report received", id, reason);
+    res.json({ ok: true });
+  } catch (e: any) {
+    console.error("report save error:", e);
+    res.status(500).json({ error: "신고를 접수하지 못했습니다. 잠시 후 다시 시도해 주세요." });
   }
 });
 

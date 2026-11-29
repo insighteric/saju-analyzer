@@ -91,5 +91,5 @@ export interface DestinyReport extends Interpretation {
 export type AnalyzeEvent =
   | { type: "manse"; manse: ManseResult }
   | { type: "progress"; chars: number }
-  | { type: "done"; result: Interpretation; model: string }
+  | { type: "done"; result: Interpretation; model: string; usage?: { inputTokens: number; outputTokens: number; costUsd: number | null } }
   | { type: "error"; error: string };

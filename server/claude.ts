@@ -8,6 +8,20 @@ import { manseToPrompt } from "./manse.js";
 
 export const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 
+// 달러 기준 100만 토큰당 단가 (입력, 출력). 비용 추정·기록용.
+const PRICES: Record<string, [number, number]> = {
+  "claude-opus-5-5": [4, 20],
+  "claude-sonnet-5-5": [2, 10],
+  "claude-haiku-5-5": [0.1, 0.5],
+};
+
+export interface UsageReport {
+  model: string;
+  inputTokens: number;
+  outputTokens: number;
+  costUsd: number | null;
+}
+
 const stage = z.object({ score: z.string(), name: z.string(), meaning: z.string() });
 
 export const InterpretationSchema = z.object({
@@ -74,7 +88,7 @@ export async function interpret(
   form: DestinyFormInputs,
   manse: ManseResult,
   onProgress: (chars: number) => void,
-): Promise<Interpretation> {
+): Promise<{ result: Interpretation; usage: UsageReport }> {
   const client = new Anthropic();
 
   const content: Anthropic.ContentBlockParam[] = [];
@@ -135,5 +149,15 @@ ${manseToPrompt(manse)}
   if (!parsed.success) {
     throw new Error("AI 응답 형식이 올바르지 않습니다. 다시 시도해 주세요.");
   }
-  return parsed.data;
+  const u = message.usage;
+  const inputTokens = (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+  const price = PRICES[message.model];
+  const usage: UsageReport = {
+    model: message.model,
+    inputTokens,
+    outputTokens: u.output_tokens ?? 0,
+    costUsd: price ? (inputTokens * price[0] + (u.output_tokens ?? 0) * price[1]) / 1_000_000 : null,
+  };
+  console.log("usage", JSON.stringify(usage));
+  return { result: parsed.data, usage };
 }

@@ -275,6 +275,8 @@ export default function App() {
 
       <footer className="max-w-6xl mx-auto px-4 pb-10 text-center text-[11px] text-stone-400">
         통합 명리 운세 분석기 · 오락과 자기성찰을 위한 참고 자료이며 의료·법률·투자 판단의 근거가 아닙니다.
+        <br />
+        <a href="/privacy.html" className="underline">개인정보처리방침</a>
       </footer>
     </div>
   );
