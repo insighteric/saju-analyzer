@@ -2,9 +2,9 @@
 import express from "express";
 import crypto from "crypto";
 import Anthropic from "@anthropic-ai/sdk";
-import { computeManse } from "./manse";
-import { interpret, MODEL } from "./claude";
-import { loadShare, saveShare } from "./shares";
+import { computeManse } from "./manse.js";
+import { interpret, MODEL } from "./claude.js";
+import { loadShare, saveShare } from "./shares.js";
 import type { AnalyzeEvent, DestinyFormInputs, DestinyReport } from "../src/types";
 
 const app = express();

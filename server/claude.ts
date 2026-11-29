@@ -4,7 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { DestinyFormInputs, Interpretation, ManseResult } from "../src/types";
-import { manseToPrompt } from "./manse";
+import { manseToPrompt } from "./manse.js";
 
 export const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 

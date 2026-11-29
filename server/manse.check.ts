@@ -1,4 +1,4 @@
-import { computeManse, manseToPrompt } from "./manse";
+import { computeManse, manseToPrompt } from "./manse.js";
 const base = { calendarType: "solar" as const, isLeapMonth: false, minute: 0, gender: "female" as const, useSolarTime: true, ziHourRule: "joined" as const };
 console.log(manseToPrompt(computeManse({ ...base, year: 1988, month: 5, day: 15, hour: 10 })));
 console.log("---");
